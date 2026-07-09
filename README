@@ -1,0 +1,84 @@
+# Test Automation Assessment
+
+This project contains automated UI tests for a login flow using Python, Playwright, and pytest.
+
+## Objective
+
+The goal of this project is to automate the manual test cases from the assessment using best practices such as:
+
+- Python + Playwright + pytest
+- Page Object Model (POM)
+- Clear test organization
+- English naming and documentation
+- Parametrized test data for multiple scenarios
+
+## Tech Stack
+
+- Python 3.11+
+- pytest
+- Playwright
+
+## Project Structure
+
+- conftest.py: shared pytest fixtures
+- constants.py: reusable test data and URLs
+- pages/: page object classes
+- tests/: automated test cases
+
+## Installation
+
+Create and activate a virtual environment:
+
+### macOS / Linux
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### Windows PowerShell
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+playwright install chromium
+```
+
+## Running Tests
+
+Run all tests:
+
+```bash
+pytest
+```
+
+Run with verbose output:
+
+```bash
+pytest -v
+```
+
+Run only the positive login test:
+
+```bash
+pytest -k positive
+```
+
+## Notes
+
+- The negative login test uses parametrized data, including one case that intentionally repeats a valid credential set.
+- That case is expected to fail according to the assessment data, so it is kept as-is to reflect the business requirement.
+
+## Test Coverage
+
+The suite currently covers:
+
+- Positive login scenario
+- Negative login scenarios with invalid credentials
+
